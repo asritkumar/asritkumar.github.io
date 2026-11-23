@@ -1,661 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Gallery | ASRITFILMS</title>
-<meta name="description" content="Explore the official ASRITFILMS visual archive, featuring photographs of cast, crew, film posters and production moments.">
-<meta name="author" content="ASRITFILMS">
-<meta name="robots" content="index, follow">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg: #080f1c;
-    --panel: #0d192a;
-    --card: #12243a;
-    --blue: #36b9ff;
-    --text: #ffffff;
-    --muted: #a9bacd;
-    --border: #263a53;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* HEADER */
-
-header {
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 23px;
-}
-
-nav a {
-    color: #b9c8d9;
-    font-size: 14px;
-    transition: .3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--blue);
-}
-
-/* HERO */
-
-.hero {
-    padding: 90px 8% 85px;
-    background:
-        radial-gradient(ellipse at 85% 20%, #183c60 0%, transparent 45%),
-        linear-gradient(120deg, #10243d, #080f1c);
-    border-bottom: 1px solid var(--border);
-}
-
-.hero-label {
-    color: var(--blue);
-    font-size: 11px;
-    letter-spacing: 5px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 76px);
-    margin-bottom: 20px;
-    letter-spacing: -2px;
-}
-
-.hero p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.9;
-    max-width: 650px;
-}
-
-.hero-bottom {
-    display: flex;
-    gap: 35px;
-    margin-top: 38px;
-    flex-wrap: wrap;
-}
-
-.hero-stat strong {
-    display: block;
-    color: var(--blue);
-    font-size: 25px;
-}
-
-.hero-stat span {
-    color: #8298af;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-/* MAIN */
-
-main {
-    max-width: 1250px;
-    margin: auto;
-    padding: 70px 25px;
-}
-
-.section {
-    margin-bottom: 85px;
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 15px;
-    margin-bottom: 30px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-}
-
-.section-heading h2 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.section-heading p {
-    color: #8fa5bc;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.section-number {
-    color: var(--blue);
-    font-size: 11px;
-    letter-spacing: 2px;
-    white-space: nowrap;
-}
-
-/* CREW DIRECTORY */
-
-.crew-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.crew-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: .35s;
-    display: block;
-}
-
-.crew-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
-    box-shadow: 0 15px 40px rgba(0,0,0,.25);
-}
-
-.crew-photo {
-    position: relative;
-    height: 340px;
-    overflow: hidden;
-    background: linear-gradient(145deg, #193550, #0d192a);
-}
-
-.crew-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .5s;
-}
-
-.crew-card:hover .crew-photo img {
-    transform: scale(1.06);
-}
-
-.photo-label {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: rgba(5,15,28,.85);
-    color: var(--blue);
-    padding: 8px 12px;
-    font-size: 9px;
-    letter-spacing: 2px;
-    border: 1px solid #34516c;
-}
-
-.crew-info {
-    padding: 22px;
-}
-
-.crew-info h3 {
-    font-size: 20px;
-    margin-bottom: 9px;
-}
-
-.crew-info p {
-    color: #91a8bf;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.crew-link {
-    color: var(--blue);
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: bold;
-}
-
-.crew-link span {
-    display: inline-block;
-    transition: .3s;
-}
-
-.crew-card:hover .crew-link span {
-    transform: translateX(6px);
-}
-
-/* POSTERS AND BTS */
-
-.archive-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.archive-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    overflow: hidden;
-    transition: .3s;
-}
-
-.archive-card:hover {
-    border-color: var(--blue);
-    transform: translateY(-4px);
-}
-
-.archive-image {
-    height: 280px;
-    background: linear-gradient(145deg, #1b3550, #0c1829);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    text-align: center;
-}
-
-.archive-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.archive-placeholder {
-    color: #7892ac;
-}
-
-.archive-placeholder span {
-    display: block;
-    color: var(--blue);
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-.archive-placeholder h3 {
-    font-size: 17px;
-}
-
-.archive-info {
-    padding: 19px;
-}
-
-.archive-info h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.archive-info p {
-    color: #8fa5bc;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-/* FOOTER */
-
-.gallery-note {
-    padding: 25px;
-    background: #101c2e;
-    border-left: 3px solid var(--blue);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 65px;
-}
-
-footer {
-    background: var(--panel);
-    border-top: 1px solid var(--border);
-    padding: 30px 20px;
-    text-align: center;
-    color: #8294a9;
-    font-size: 12px;
-}
-
-footer strong {
-    color: white;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 850px) {
-    .crew-grid,
-    .archive-grid {
-        grid-template-columns: repeat(2, 1fr);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | ASRITFILMS</title>
+  <meta name="description" content="Explore the official ASRITFILMS visual archive, featuring photographs of cast, crew, film posters and production moments.">
+  <meta name="author" content="ASRITFILMS">
+  <meta name="robots" content="index, follow">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .crew-photo {
-        height: 300px;
+    :root {
+      --bg: #080f1c;
+      --panel: #0d192a;
+      --card: #12243a;
+      --blue: #36b9ff;
+      --text: #ffffff;
+      --muted: #a9bacd;
+      --border: #263a53;
     }
-}
 
-@media(max-width: 550px) {
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
     header {
-        padding: 20px 6%;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
     }
 
     nav {
-        gap: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
     }
 
-    .hero {
-        padding: 65px 6%;
+    nav a {
+      color: #b9c8d9;
+      font-size: 14px;
+      transition: .3s;
     }
 
+    nav a:hover,
+    nav a.active {
+      color: var(--blue);
+    }
+
+    /* UNDER DEVELOPMENT SECTION */
     main {
-        padding: 50px 18px;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 25px;
+      background: radial-gradient(ellipse at 50% 30%, #183c60 0%, transparent 55%), linear-gradient(120deg, #10243d, #080f1c);
+      text-align: center;
     }
 
-    .crew-grid,
-    .archive-grid {
-        grid-template-columns: 1fr;
+    .dev-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 50px 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     }
 
-    .crew-photo {
-        height: 390px;
+    .dev-label {
+      color: var(--blue);
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
     }
 
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
+    .dev-box h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 16px;
+      letter-spacing: -1px;
     }
-}
-</style>
+
+    .dev-box p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .btn-home {
+      display: inline-block;
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      padding: 12px 26px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .btn-home:hover {
+      background: var(--blue);
+      color: var(--bg);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      color: #8294a9;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media(max-width: 550px) {
+      header {
+        padding: 20px 6%;
+      }
+      nav {
+        gap: 14px;
+      }
+      .dev-box {
+        padding: 40px 24px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
+  <header>
     <div class="logo">ASRITFILMS</div>
-
     <nav>
-        <a href="../index.html">Home</a>
-        <a href="about.html">Biography</a>
-        <a href="filmography.html">Films</a>
-        <a href="projects.html">Projects</a>
-        <a href="crew.html">Crew</a>
-        <a href="gallery.html" class="active">Gallery</a>
-        <a href="contact.html">Contact</a>
+      <a href="../index.html">Home</a>
+      <a href="about.html">Biography</a>
+      <a href="filmography.html">Films</a>
+      <a href="projects.html">Projects</a>
+      <a href="crew.html">Crew</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="contact.html">Contact</a>
     </nav>
-</header>
+  </header>
 
-<section class="hero">
-
-    <div class="hero-label">THE OFFICIAL VISUAL ARCHIVE</div>
-
-    <h1>Beyond The Frames.</h1>
-
-    <p>
-        Discover the people, photographs, cinematic creations
-        and unforgettable moments behind ASRITFILMS.
-        An exclusive visual archive of our creative journey.
-    </p>
-
-    <div class="hero-bottom">
-
-        <div class="hero-stat">
-            <strong>01</strong>
-            <span>CREW ARCHIVE</span>
-        </div>
-
-        <div class="hero-stat">
-            <strong>02</strong>
-            <span>FILM POSTERS</span>
-        </div>
-
-        <div class="hero-stat">
-            <strong>03</strong>
-            <span>PRODUCTION MOMENTS</span>
-        </div>
-
+  <main>
+    <div class="dev-box">
+      <div class="dev-label">GALLERY ARCHIVE</div>
+      <h1>Still Under Development</h1>
+      <p>We are currently curating photographs, film posters, and behind-the-scenes moments for the official ASRITFILMS visual archive. Please check back soon.</p>
+      <a href="../index.html" class="btn-home">BACK TO HOME</a>
     </div>
+  </main>
 
-</section>
-
-<main>
-
-    <!-- CREW DIRECTORY -->
-
-    <section class="section">
-
-        <div class="section-heading">
-            <div>
-                <h2>People Behind ASRITFILMS</h2>
-                <p>
-                    Explore individual photographic collections
-                    of our cast and crew.
-                </p>
-            </div>
-
-            <span class="section-number">01 / CREW ARCHIVE</span>
-        </div>
-
-        <div class="crew-grid">
-
-            <!-- ASRITKUMAR -->
-
-            <a href="gallery/asritkumar-s.html" class="crew-card">
-
-                <div class="crew-photo">
-                    <img
-                        src="../images/gallery/asritkumar-s/cover.jpg"
-                        alt="Asritkumar S - Official Gallery Cover"
-                        loading="lazy"
-                    >
-
-                    <span class="photo-label">01 / CREATIVE LEAD</span>
-                </div>
-
-                <div class="crew-info">
-
-                    <h3>Asritkumar S</h3>
-
-                    <p>Actor · Director · Filmmaker</p>
-
-                    <div class="crew-link">
-                        EXPLORE GALLERY <span>→</span>
-                    </div>
-
-                </div>
-
-            </a>
-
-            <!-- ANISHKUMAR -->
-
-            <a href="gallery/anishkumar-s.html" class="crew-card">
-
-                <div class="crew-photo">
-                    <img
-                        src="../images/gallery/anishkumar-s/cover.jpg"
-                        alt="Anishkumar S - Official Gallery Cover"
-                        loading="lazy"
-                    >
-
-                    <span class="photo-label">02 / MUSIC</span>
-                </div>
-
-                <div class="crew-info">
-
-                    <h3>Anishkumar S</h3>
-
-                    <p>Music Composer</p>
-
-                    <div class="crew-link">
-                        EXPLORE GALLERY <span>→</span>
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- FILM POSTERS -->
-
-    <section class="section">
-
-        <div class="section-heading">
-            <div>
-                <h2>Film Posters & Artwork</h2>
-                <p>Official artwork and promotional designs from our films.</p>
-            </div>
-
-            <span class="section-number">02 / FILM ARCHIVE</span>
-        </div>
-
-        <div class="archive-grid">
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>POSTER 01</span>
-                        <h3>THALAIYILA PODUVOM DOVE'U</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>Thalaiyila Poduvom Dove'u Poiyee Duchu Da En Love'u</h3>
-                    <p>Official Film Artwork</p>
-                </div>
-            </div>
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>POSTER 02</span>
-                        <h3>THE LAST PACKAGE</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>The Last Package</h3>
-                    <p>Film Promotional Artwork</p>
-                </div>
-            </div>
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>POSTER 03</span>
-                        <h3>ASRITFILMS</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>ASRITFILMS</h3>
-                    <p>Production Artwork</p>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- BEHIND THE SCENES -->
-
-    <section class="section">
-
-        <div class="section-heading">
-            <div>
-                <h2>Behind The Scenes</h2>
-                <p>
-                    A closer look at the creative process
-                    and production journey.
-                </p>
-            </div>
-
-            <span class="section-number">03 / PRODUCTION</span>
-        </div>
-
-        <div class="archive-grid">
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>BTS 01</span>
-                        <h3>ON THE SET</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>On The Set</h3>
-                    <p>Behind-the-scenes photographs</p>
-                </div>
-            </div>
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>BTS 02</span>
-                        <h3>FILMMAKING</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>Filmmaking</h3>
-                    <p>Production and creative moments</p>
-                </div>
-            </div>
-
-            <div class="archive-card">
-                <div class="archive-image">
-                    <div class="archive-placeholder">
-                        <span>BTS 03</span>
-                        <h3>THE JOURNEY</h3>
-                    </div>
-                </div>
-
-                <div class="archive-info">
-                    <h3>The Journey</h3>
-                    <p>Selected production memories</p>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <div class="gallery-note">
-        The official visual archive of ASRITFILMS.
-        Individual crew galleries and photographic collections
-        will continue to expand as new photographs are added.
-    </div>
-
-</main>
-
-<footer>
+  <footer>
     © 2026 <strong>ASRITFILMS</strong>. All Rights Reserved.
-</footer>
+  </footer>
 
 </body>
 </html>
